@@ -1,0 +1,34 @@
+---
+import type { PageCopy } from "../i18n/en";
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/global.css";
+
+interface Props {
+  lang: "en" | "it";
+  copy: PageCopy;
+}
+
+const { lang, copy } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={copy.meta.description} />
+    <meta name="theme-color" content="#090b0b" />
+    <title>{copy.meta.title}</title>
+  </head>
+  <body>
+    <SiteHeader lang={lang} copy={copy} />
+    <main class="site-main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>{copy.footer.brand}</span>
+      <span>{currentYear}</span>
+    </footer>
+  </body>
+</html>

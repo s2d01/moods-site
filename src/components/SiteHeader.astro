@@ -1,0 +1,22 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { PageCopy } from "../i18n/en";
+
+interface Props {
+  lang: "en" | "it";
+  copy: PageCopy;
+}
+
+const { lang, copy } = Astro.props;
+const englishUrl = getRelativeLocaleUrl("en");
+const italianUrl = getRelativeLocaleUrl("it");
+---
+
+<header class="site-top">
+  <a class="brand-mark" href={lang === "it" ? italianUrl : englishUrl} aria-label={copy.header.homeLabel}>MOODS</a>
+  <nav class="language-switch" aria-label={copy.header.languageLabel}>
+    <a href={englishUrl} lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+    <span aria-hidden="true">/</span>
+    <a href={italianUrl} lang="it" aria-current={lang === "it" ? "page" : undefined}>IT</a>
+  </nav>
+</header>
