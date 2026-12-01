@@ -12,11 +12,16 @@ const { lang, copy } = Astro.props;
 
 <SiteLayout lang={lang} copy={copy}>
   <section class="hero section-wrap" aria-labelledby="hero-title">
-    <p class="eyebrow">{copy.hero.eyebrow}</p>
-    <h1 id="hero-title">{copy.hero.title}</h1>
-    <p class="hero-description">{copy.hero.description}</p>
-    <a class="button-pill" href="#early-access">{copy.hero.action}</a>
-    <p class="hero-audience">{copy.hero.audience}</p>
+    <div class="hero-copy">
+      <p class="eyebrow">{copy.hero.eyebrow}</p>
+      <h1 id="hero-title">{copy.hero.title}</h1>
+      <p class="hero-description">{copy.hero.description}</p>
+      <a class="button-pill" href="#early-access">{copy.hero.action}</a>
+      <p class="hero-audience">{copy.hero.audience}</p>
+    </div>
+    <div class="hero-atmosphere" aria-hidden="true">
+      {/* Future interface image goes here, with soft edges. */}
+    </div>
   </section>
 
   <section class="content-section section-wrap" aria-labelledby="system-title">

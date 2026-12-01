@@ -13,7 +13,9 @@ const italianUrl = getRelativeLocaleUrl("it");
 ---
 
 <header class="site-top">
-  <a class="brand-mark" href={lang === "it" ? italianUrl : englishUrl} aria-label={copy.header.homeLabel}>MOODS</a>
+  <a class="brand-mark" href={lang === "it" ? italianUrl : englishUrl} aria-label={copy.header.homeLabel}>
+    <img src="/moods-wordmark.png" alt="MOODS" width="675" height="115" />
+  </a>
   <nav class="language-switch" aria-label={copy.header.languageLabel}>
     <a href={englishUrl} lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
     <span aria-hidden="true">/</span>
