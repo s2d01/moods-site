@@ -37,7 +37,12 @@ export const en = {
   interface: {
     eyebrow: "Inside the instrument",
     title: "A place to explore.",
-    description: "Interface images will be added here.",
+    gallery: [
+      { label: "Engine", alt: "MOODS sound generation engine interface" },
+      { label: "Library", alt: "MOODS audio library browser" },
+      { label: "Analysis", alt: "MOODS Analyzer Lab interface" },
+      { label: "Editing", alt: "MOODS audio file editor and waveform" },
+    ],
   },
   uses: {
     eyebrow: "Where it can go",

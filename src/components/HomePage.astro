@@ -1,6 +1,11 @@
 ---
 import type { PageCopy } from "../i18n/en";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { Image } from "astro:assets";
+import moodsUi from "../assets/moods-ui.png";
+import moodsLibrary from "../assets/moods-library.png";
+import moodsAnalyzerLab from "../assets/moods-analyzer-lab.png";
+import moodsFileEditor from "../assets/moods-file-editor.png";
 
 interface Props {
   lang: "en" | "it";
@@ -22,9 +27,9 @@ const { lang, copy } = Astro.props;
       <a class="button-pill" href="#early-access">{copy.hero.action}</a>
       <p class="hero-audience">{copy.hero.audience}</p>
     </div>
-    <div class="hero-atmosphere" aria-hidden="true">
-      {/* MOODS video goes here: /moods-ui-video-web.mp4 with poster /moods-ui-poster.jpg. */}
-    </div>
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/moods-ui-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source data-src="/moods-ui-video-web.mp4" type="video/mp4" />
+    </video>
     <div class="section-scroll">
       <a class="scroll-cue" href="#system" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
     </div>
@@ -67,8 +72,24 @@ const { lang, copy } = Astro.props;
   <section id="interface" class="content-section interface-section screen-section" aria-labelledby="interface-title">
     <p class="eyebrow">{copy.interface.eyebrow}</p>
     <h2 id="interface-title">{copy.interface.title}</h2>
-    <div class="interface-space" aria-hidden="true"></div>
-    <p class="section-description">{copy.interface.description}</p>
+    <div class="interface-gallery">
+      <figure class="interface-item">
+        <figcaption class="eyebrow">{copy.interface.gallery[0].label}</figcaption>
+        <Image src={moodsUi} alt={copy.interface.gallery[0].alt} width={1600} height={1035} format="webp" quality={72} loading="lazy" />
+      </figure>
+      <figure class="interface-item">
+        <figcaption class="eyebrow">{copy.interface.gallery[1].label}</figcaption>
+        <Image src={moodsLibrary} alt={copy.interface.gallery[1].alt} width={1600} height={1102} format="webp" quality={72} loading="lazy" />
+      </figure>
+      <figure class="interface-item">
+        <figcaption class="eyebrow">{copy.interface.gallery[2].label}</figcaption>
+        <Image src={moodsAnalyzerLab} alt={copy.interface.gallery[2].alt} width={1600} height={734} format="webp" quality={72} loading="lazy" />
+      </figure>
+      <figure class="interface-item">
+        <figcaption class="eyebrow">{copy.interface.gallery[3].label}</figcaption>
+        <Image src={moodsFileEditor} alt={copy.interface.gallery[3].alt} width={1600} height={782} format="webp" quality={72} loading="lazy" />
+      </figure>
+    </div>
     <div class="section-scroll">
       <a class="scroll-cue" href="#uses" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
     </div>
@@ -124,8 +145,23 @@ const { lang, copy } = Astro.props;
           {copy.earlyAccess.interestOptions.map((option) => <option value={option}>{option}</option>)}
         </select>
       </div>
-      <button class="button-pill" type="submit" disabled>{copy.earlyAccess.submitLabel}</button>
+      <button class="button-pill" type="submit" aria-disabled="true">{copy.earlyAccess.submitLabel}</button>
       <p class="form-note">{copy.earlyAccess.submitNote}</p>
     </form>
   </section>
 </SiteLayout>
+
+<script>
+  const heroVideo = document.querySelector<HTMLVideoElement>(".hero-video");
+  const heroSource = heroVideo?.querySelector("source");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (heroVideo && heroSource && !reducedMotion.matches) {
+    const sourcePath = heroSource.dataset.src;
+    if (sourcePath) {
+      heroSource.src = sourcePath;
+      heroVideo.load();
+      heroVideo.play().catch(() => {});
+    }
+  }
+</script>

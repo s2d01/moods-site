@@ -39,7 +39,12 @@ export const it = {
   interface: {
     eyebrow: "Dentro lo strumento",
     title: "Un luogo da esplorare.",
-    description: "Qui verranno aggiunte le immagini dell’interfaccia.",
+    gallery: [
+      { label: "Motore", alt: "Interfaccia del motore di generazione sonora MOODS" },
+      { label: "Libreria", alt: "Esplorazione della libreria audio di MOODS" },
+      { label: "Analisi", alt: "Interfaccia di MOODS Analyzer Lab" },
+      { label: "Modifica", alt: "Editor audio MOODS con forma d’onda" },
+    ],
   },
   uses: {
     eyebrow: "Dove può andare",
