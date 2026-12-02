@@ -11,8 +11,8 @@ export const it = {
   },
   hero: {
     eyebrow: "Uno strumento di sound design generativo",
-    title: "Suono senza timeline.",
-    description: "Uno strumento flessibile per ambienti sonori in evoluzione e senza ripetizioni.",
+    title: "MOODS",
+    subtitle: ["Suono senza timeline.", "Ambienti che non si ripetono."],
     action: "Early access",
     audience: "Per sound designer e artisti",
   },

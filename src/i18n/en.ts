@@ -9,8 +9,8 @@ export const en = {
   },
   hero: {
     eyebrow: "A generative sound design instrument",
-    title: "Sound without a timeline.",
-    description: "A flexible instrument for evolving, non-repeating sound environments.",
+    title: "MOODS",
+    subtitle: ["Sound without a timeline.", "Environments that never repeat."],
     action: "Early access",
     audience: "For sound designers & artists",
   },
