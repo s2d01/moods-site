@@ -20,7 +20,7 @@ const { lang, copy } = Astro.props;
       <p class="hero-audience">{copy.hero.audience}</p>
     </div>
     <div class="hero-atmosphere" aria-hidden="true">
-      {/* Future interface image goes here, with soft edges. */}
+      {/* Future image with soft edges goes here. */}
     </div>
   </section>
 
@@ -29,9 +29,8 @@ const { lang, copy } = Astro.props;
     <h2 id="system-title">{copy.system.title}</h2>
     <p class="section-description">{copy.system.description}</p>
     <div class="row-list">
-      {copy.system.roles.map((role, index) => (
+      {copy.system.roles.map((role) => (
         <article class="text-row">
-          <span class="row-index" aria-hidden="true">0{index + 1}</span>
           <h3>{role.name}</h3>
           <p>{role.description}</p>
         </article>
@@ -44,9 +43,8 @@ const { lang, copy } = Astro.props;
     <h2 id="workflow-title">{copy.workflow.title}</h2>
     <p class="section-description">{copy.workflow.description}</p>
     <div class="row-list">
-      {copy.workflow.steps.map((step, index) => (
+      {copy.workflow.steps.map((step) => (
         <article class="text-row">
-          <span class="row-index" aria-hidden="true">0{index + 1}</span>
           <h3>{step.name}</h3>
           <p>{step.description}</p>
         </article>
@@ -66,9 +64,8 @@ const { lang, copy } = Astro.props;
     <h2 id="uses-title">{copy.uses.title}</h2>
     <p class="section-description">{copy.uses.description}</p>
     <div class="row-list use-list">
-      {copy.uses.items.map((item, index) => (
+      {copy.uses.items.map((item) => (
         <article class="text-row">
-          <span class="row-index" aria-hidden="true">0{index + 1}</span>
           <h3>{item.name}</h3>
           <p>{item.description}</p>
         </article>
@@ -79,8 +76,9 @@ const { lang, copy } = Astro.props;
   <section class="quote-section section-wrap" aria-labelledby="quote-title">
     <p class="eyebrow">{copy.quote.eyebrow}</p>
     <h2 id="quote-title" class="visually-hidden">{copy.quote.attribution}</h2>
-    <blockquote lang="it">{copy.quote.original}</blockquote>
-    {lang === "en" && <p class="quote-translation" lang="en">{copy.quote.translation}</p>}
+    <blockquote lang={lang === "it" ? "it" : "en"}>
+      {lang === "it" ? copy.quote.original : copy.quote.translation}
+    </blockquote>
     <p class="quote-attribution">— {copy.quote.attribution}</p>
   </section>
 

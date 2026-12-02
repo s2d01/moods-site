@@ -11,14 +11,14 @@ export const it = {
   },
   hero: {
     eyebrow: "Uno strumento di sound design generativo",
-    title: "Suono senza una timeline fissa.",
+    title: "Suono senza timeline.",
     description: "Uno strumento flessibile per ambienti sonori in evoluzione e senza ripetizioni.",
     action: "Early access",
     audience: "Per sound designer e artisti",
   },
   system: {
-    eyebrow: "01 / Il sistema",
-    title: "Tre ruoli. Un unico campo in evoluzione.",
+    eyebrow: "Un campo in evoluzione",
+    title: "Tre ruoli.",
     description: "Testo segnaposto per descrivere una sorgente viva di audio selezionato.",
     roles: [
       { name: "Foundation", description: "Testo segnaposto per profondità, continuità e base sonora." },
@@ -27,8 +27,8 @@ export const it = {
     ],
   },
   workflow: {
-    eyebrow: "02 / Dall’archivio all’atmosfera",
-    title: "Dall’archivio all’atmosfera.",
+    eyebrow: "Dal suono all’ambiente",
+    title: "Materiale vivo.",
     description: "Testo segnaposto per trasformare audio selezionato in un ambiente sonoro mutevole.",
     steps: [
       { name: "Curate", description: "Testo segnaposto per raccogliere e organizzare il materiale audio." },
@@ -37,13 +37,13 @@ export const it = {
     ],
   },
   interface: {
-    eyebrow: "03 / Dentro lo strumento",
-    title: "Dentro lo strumento.",
+    eyebrow: "Dentro lo strumento",
+    title: "Un luogo da esplorare.",
     description: "Qui verranno aggiunte le immagini dell’interfaccia.",
   },
   uses: {
-    eyebrow: "04 / Dove può andare",
-    title: "Dove può andare.",
+    eyebrow: "Dove può andare",
+    title: "Pensato per.",
     description: "Testo segnaposto sui diversi contesti in cui può essere usato MOODS.",
     items: [
       { name: "Sound design e composizione", description: "Testo segnaposto per creare trame e materiale compositivo." },
@@ -59,8 +59,8 @@ export const it = {
     attribution: "Yves Lebreton",
   },
   earlyAccess: {
-    eyebrow: "05 / Early access",
-    title: "Partecipa alla prossima fase.",
+    eyebrow: "Un primo invito",
+    title: "Early access.",
     description: "Lascia i tuoi dati per ricevere notizie sulle prossime beta e sugli aggiornamenti principali di MOODS.",
     nameLabel: "Nome",
     namePlaceholder: "Il tuo nome",

@@ -9,14 +9,14 @@ export const en = {
   },
   hero: {
     eyebrow: "A generative sound design instrument",
-    title: "Sound without a fixed timeline.",
+    title: "Sound without a timeline.",
     description: "A flexible instrument for evolving, non-repeating sound environments.",
     action: "Early access",
     audience: "For sound designers & artists",
   },
   system: {
-    eyebrow: "01 / The system",
-    title: "Three roles. One evolving field.",
+    eyebrow: "One evolving field",
+    title: "Three roles.",
     description: "Placeholder copy about shaping a living source of curated audio.",
     roles: [
       { name: "Foundation", description: "Placeholder for depth, continuity and the underlying sound bed." },
@@ -25,8 +25,8 @@ export const en = {
     ],
   },
   workflow: {
-    eyebrow: "02 / From archive to atmosphere",
-    title: "From archive to atmosphere.",
+    eyebrow: "From archive to atmosphere",
+    title: "Source to space.",
     description: "Placeholder copy about turning selected audio into a changing sonic environment.",
     steps: [
       { name: "Curate", description: "Placeholder for gathering and organizing source material." },
@@ -35,13 +35,13 @@ export const en = {
     ],
   },
   interface: {
-    eyebrow: "03 / Inside the instrument",
-    title: "Inside the instrument.",
+    eyebrow: "Inside the instrument",
+    title: "A place to explore.",
     description: "Interface images will be added here.",
   },
   uses: {
-    eyebrow: "04 / Where it can go",
-    title: "Where it can go.",
+    eyebrow: "Where it can go",
+    title: "Made for.",
     description: "Placeholder copy about the different contexts MOODS can serve.",
     items: [
       { name: "Sound design & composition", description: "Placeholder for making textures and compositional material." },
@@ -52,13 +52,13 @@ export const en = {
   },
   quote: {
     eyebrow: "A note on perception",
-    original: "“Avvolge non solo il nostro senso dell’udito, ma anche il tatto e la vista, facendoci sprofondare in una dimensione cosmica dove il tempo resta sospeso.”",
-    translation: "“It surrounds not only our sense of hearing, but also touch and sight, drawing us into a cosmic dimension where time is suspended.”",
+    original: "",
+    translation: "It surrounds not only our sense of hearing, but also touch and sight, drawing us into a cosmic dimension where time is suspended.",
     attribution: "Yves Lebreton",
   },
   earlyAccess: {
-    eyebrow: "05 / Early access",
-    title: "Be there when the next wave opens.",
+    eyebrow: "A first invitation",
+    title: "Early access.",
     description: "Leave your details to hear about upcoming beta access and major MOODS updates.",
     nameLabel: "Name",
     namePlaceholder: "Your name",
