@@ -8,11 +8,11 @@ export const en = {
     languageLabel: "Select language",
   },
   hero: {
-    eyebrow: "A generative sound design instrument",
+    eyebrow: "A generative sound instrument",
     title: "MOODS",
     subtitle: ["Sound without a timeline.", "Environments that never repeat."],
     action: "Early access",
-    audience: "For sound designers & artists",
+    audience: "Explore another dimension.",
   },
   system: {
     eyebrow: "One evolving field",

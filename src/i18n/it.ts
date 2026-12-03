@@ -10,11 +10,11 @@ export const it = {
     languageLabel: "Seleziona la lingua",
   },
   hero: {
-    eyebrow: "Uno strumento di sound design generativo",
+    eyebrow: "Uno strumento sonoro generativo",
     title: "MOODS",
     subtitle: ["Suono senza timeline.", "Ambienti che non si ripetono."],
     action: "Early access",
-    audience: "Per sound designer e artisti",
+    audience: "Esplora un'altra dimensione.",
   },
   system: {
     eyebrow: "Un campo in evoluzione",
