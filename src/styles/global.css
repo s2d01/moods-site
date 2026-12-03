@@ -11,6 +11,16 @@
   --max: 76rem;
   --header-height: 3.125rem;
   --page-gutter: clamp(4rem, 5vw, 7rem);
+  --section-max-height: clamp(32.5rem, 61.7vw, 65rem);
+  --section-arrow-gap: 1.5rem;
+  --scroll-cue-size: 3.25rem;
+  --scroll-cue-bottom: clamp(1.25rem, 4svh, 3rem);
+  --scroll-cue-bottom-half: clamp(10px, 2svh, 24px);
+  --hero-video-half-height: min(28.25rem, calc(18vw - 14px));
+  --hero-video-height: calc(var(--hero-video-half-height) + var(--hero-video-half-height));
+  --hero-air: clamp(4.5rem, min(17svh, calc(50svh - 25px - var(--hero-video-half-height) - 26px - var(--scroll-cue-bottom-half))), 10rem);
+  --hero-section-max-height: calc(var(--hero-video-height) + var(--hero-air) + var(--hero-air) + var(--scroll-cue-size) + var(--scroll-cue-bottom));
+  --hero-stack-cue-gap: 2rem;
   --title-hero: clamp(4.583333rem, 6.666667vw, 8rem);
   --hero-headline-size: clamp(1.8046875rem, 2.625vw, 3.15rem);
   --hero-label-size: clamp(0.75rem, 0.625vw, 0.75rem);
@@ -93,11 +103,11 @@ button, input, select { font: inherit; }
   position: relative;
   display: flex;
   width: 100%;
-  min-height: calc(100svh - var(--header-height));
+  min-height: min(calc(100svh - var(--header-height)), var(--section-max-height));
   scroll-margin-top: var(--header-height);
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-screen) var(--page-gutter);
+  padding: var(--space-screen) var(--page-gutter) calc(var(--scroll-cue-size) + var(--scroll-cue-bottom) + var(--section-arrow-gap));
 }
 .hero {
   isolation: isolate;
@@ -107,7 +117,8 @@ button, input, select { font: inherit; }
   align-items: center;
   grid-template-rows: minmax(0, 1fr);
   gap: var(--hero-column-gap);
-  padding: 6rem 0 6rem var(--page-gutter);
+  min-height: min(calc(100svh - var(--header-height)), var(--hero-section-max-height));
+  padding: var(--hero-air) 0 calc(var(--hero-air) + var(--scroll-cue-size) + var(--scroll-cue-bottom)) var(--page-gutter);
 }
 .hero-video {
   grid-column: 2;
@@ -182,7 +193,7 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 }
 .hero-audience { margin: var(--space-lg) 0 0; color: var(--quiet); font-size: var(--hero-audience-size); letter-spacing: 0.02em; }
 
-.content-section, .quote-section { padding-block: var(--space-screen); }
+.content-section, .quote-section { padding-top: var(--space-screen); }
 .content-section h2, .quote-section h2 {
   max-width: 13ch;
   margin: 0;
@@ -208,7 +219,6 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .text-row + .text-row { border-top: 1px solid var(--line); }
 .text-row h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; }
 .text-row p { max-width: 44ch; margin: 0; color: var(--soft); font-size: clamp(0.9375rem, 1.25vw, 1.0625rem); line-height: 1.5; }
-.interface-section { min-height: auto; }
 .interface-gallery { width: 100%; margin-top: clamp(var(--space-xl), 4vw, 3rem); }
 .interface-item { margin: 0; }
 .interface-item + .interface-item { margin-top: var(--space-row); padding-top: var(--space-row); border-top: 1px solid var(--line); }
@@ -227,7 +237,7 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .section-scroll {
   position: absolute;
   right: 0;
-  bottom: clamp(1.25rem, 4vh, 3rem);
+  bottom: var(--scroll-cue-bottom);
   left: 0;
   z-index: 4;
   display: flex;
@@ -235,8 +245,8 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 }
 .scroll-cue {
   display: grid;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: var(--scroll-cue-size);
+  height: var(--scroll-cue-size);
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -265,7 +275,11 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 1099px) {
-  :root { --hero-video-opacity: 0.72; }
+  :root {
+    --hero-video-opacity: 0.72;
+    --scroll-cue-bottom: 40px;
+    --section-max-height: clamp(20rem, 61.7vw, 65rem);
+  }
   .hero {
     align-content: start;
     align-items: start;
@@ -274,7 +288,7 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
     grid-template-rows: auto auto;
     gap: var(--space-xl);
     min-height: auto;
-    padding: 2rem var(--page-gutter) 7rem;
+    padding: 2rem var(--page-gutter) calc(var(--scroll-cue-size) + var(--scroll-cue-bottom) + var(--hero-stack-cue-gap));
   }
   .hero-video {
     grid-column: 1;
