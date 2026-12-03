@@ -18,7 +18,6 @@ const { lang, copy } = Astro.props;
 <SiteLayout lang={lang} copy={copy}>
   <section id="top" class="hero screen-section" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">{copy.hero.eyebrow}</p>
       <h1 id="hero-title">{copy.hero.title}</h1>
       <p class="hero-headline">
         <span>{copy.hero.subtitle[0]}</span>
@@ -36,7 +35,6 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="system" class="content-section screen-section" aria-labelledby="system-title">
-    <p class="eyebrow">{copy.system.eyebrow}</p>
     <h2 id="system-title">{copy.system.title}</h2>
     <p class="section-description">{copy.system.description}</p>
     <div class="row-list">
@@ -53,7 +51,6 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="workflow" class="content-section screen-section" aria-labelledby="workflow-title">
-    <p class="eyebrow">{copy.workflow.eyebrow}</p>
     <h2 id="workflow-title">{copy.workflow.title}</h2>
     <p class="section-description">{copy.workflow.description}</p>
     <div class="row-list">
@@ -70,23 +67,18 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="interface" class="content-section interface-section screen-section" aria-labelledby="interface-title">
-    <p class="eyebrow">{copy.interface.eyebrow}</p>
     <h2 id="interface-title">{copy.interface.title}</h2>
     <div class="interface-gallery">
       <figure class="interface-item">
-        <figcaption class="eyebrow">{copy.interface.gallery[0].label}</figcaption>
         <Image src={moodsUi} alt={copy.interface.gallery[0].alt} width={1600} height={1035} format="webp" quality={72} loading="lazy" />
       </figure>
       <figure class="interface-item">
-        <figcaption class="eyebrow">{copy.interface.gallery[1].label}</figcaption>
         <Image src={moodsLibrary} alt={copy.interface.gallery[1].alt} width={1600} height={1102} format="webp" quality={72} loading="lazy" />
       </figure>
       <figure class="interface-item">
-        <figcaption class="eyebrow">{copy.interface.gallery[2].label}</figcaption>
         <Image src={moodsAnalyzerLab} alt={copy.interface.gallery[2].alt} width={1600} height={734} format="webp" quality={72} loading="lazy" />
       </figure>
       <figure class="interface-item">
-        <figcaption class="eyebrow">{copy.interface.gallery[3].label}</figcaption>
         <Image src={moodsFileEditor} alt={copy.interface.gallery[3].alt} width={1600} height={782} format="webp" quality={72} loading="lazy" />
       </figure>
     </div>
@@ -96,7 +88,6 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="uses" class="content-section screen-section" aria-labelledby="uses-title">
-    <p class="eyebrow">{copy.uses.eyebrow}</p>
     <h2 id="uses-title">{copy.uses.title}</h2>
     <p class="section-description">{copy.uses.description}</p>
     <div class="row-list use-list">
@@ -113,7 +104,6 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="quote" class="quote-section screen-section" aria-labelledby="quote-title">
-    <p class="eyebrow">{copy.quote.eyebrow}</p>
     <h2 id="quote-title" class="visually-hidden">{copy.quote.attribution}</h2>
     <blockquote lang={lang === "it" ? "it" : "en"}>
       {lang === "it" ? copy.quote.original : copy.quote.translation}
@@ -125,7 +115,6 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section class="content-section early-section screen-section" id="early-access" aria-labelledby="early-title">
-    <p class="eyebrow">{copy.earlyAccess.eyebrow}</p>
     <h2 id="early-title">{copy.earlyAccess.title}</h2>
     <p class="section-description">{copy.earlyAccess.description}</p>
     <!-- TODO: set the approved Early Access destination here before enabling submission. -->

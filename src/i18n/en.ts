@@ -7,6 +7,7 @@ export const en = {
     homeLabel: "MOODS home",
     languageLabel: "Select language",
   },
+  // Eyebrow and gallery label strings are kept for possible reuse; they are not currently rendered.
   hero: {
     eyebrow: "A generative sound instrument",
     title: "MOODS",
