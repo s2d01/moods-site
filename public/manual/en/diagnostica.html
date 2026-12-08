@@ -51,6 +51,27 @@
     
     
     
+  
+  <script>
+    (() => {
+      // Keep Material’s palette selector, but keep its choice in this page only.
+      const get = window.__md_get;
+      const set = window.__md_set;
+      let pagePalette = { index: 0, color: { media: "(prefers-color-scheme)" } };
+      window.__md_get = (key, ...args) =>
+        key === "__palette" ? JSON.parse(JSON.stringify(pagePalette)) : get(key, ...args);
+      window.__md_set = (key, value, ...args) => {
+        if (key === "__palette") pagePalette = value;
+        else set(key, value, ...args);
+      };
+      // Remove only the two palette preferences saved by earlier versions.
+      try {
+        localStorage.removeItem("/manual/.__palette");
+        localStorage.removeItem("/manual/en/.__palette");
+      } catch {}
+    })();
+  </script>
+
   </head>
   
   
