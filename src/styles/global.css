@@ -484,7 +484,7 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
   color: var(--accent);
   transform: translateY(0.2rem);
 }
-.listen-section { align-items: center; min-height: 0; padding-block-start: clamp(2.5rem, 7vw, 6rem); }
+.listen-section { align-items: center; min-height: calc(100svh - var(--header-height)); padding-block-start: clamp(2.5rem, 7vw, 6rem); }
 .listen-content { width: min(100%, 58rem); }
 .listen-content h2 { max-width: none; line-height: 1; }
 .listen-content .section-description { max-width: 48ch; }
