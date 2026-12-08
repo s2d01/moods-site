@@ -191,6 +191,20 @@ const { lang, copy } = Astro.props;
       <p class="quote-attribution">— {copy.quote.attribution}</p>
     </div>
     <div class="section-scroll">
+      <a class="scroll-cue" href="#listen" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section id="listen" class="content-section listen-section screen-section" aria-labelledby="listen-title">
+    <div class="listen-content">
+      <h2 id="listen-title">{copy.listen.title}</h2>
+      <p class="section-description">{copy.listen.description}</p>
+      <p class="listen-detail">{copy.listen.detail}</p>
+      <a class="button-pill" href="https://www.youtube.com/watch?v=Hbjy7NBbhMQ" target="_blank" rel="noopener noreferrer">
+        {copy.listen.action}<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="section-scroll">
       <a class="scroll-cue" href="#early-access" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
     </div>
   </section>

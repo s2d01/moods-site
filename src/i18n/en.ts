@@ -64,6 +64,12 @@ export const en = {
     translation: "It surrounds not only our sense of hearing, but also touch and sight, drawing us into a cosmic dimension where time is suspended.",
     attribution: "Yves Lebreton",
   },
+  listen: {
+    title: "Listen to MOODS",
+    description: "A session generated with MOODS. Dark pads and floating textures that shift gradually.",
+    detail: "Full session · 7 hr 43 min",
+    action: "Listen on YouTube",
+  },
   earlyAccess: {
     title: "Early Access",
     description: "Sign up to hear when the next MOODS beta opens.",

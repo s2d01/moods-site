@@ -66,6 +66,12 @@ export const it = {
     translation: "",
     attribution: "Yves Lebreton",
   },
+  listen: {
+    title: "Ascolta MOODS",
+    description: "Una sessione generata con MOODS. Pad scuri e texture sospese che cambiano poco alla volta.",
+    detail: "Sessione completa · 7 h 43 min",
+    action: "Ascolta su YouTube",
+  },
   earlyAccess: {
     title: "Early Access",
     description: "Iscriviti per sapere quando apre la prossima beta di MOODS.",
