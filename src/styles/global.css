@@ -487,9 +487,9 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .listen-section { align-items: center; min-height: calc(100svh - var(--header-height)); padding-block-start: clamp(2.5rem, 7vw, 6rem); }
 .listen-content { width: min(100%, 58rem); }
 .listen-content h2 { max-width: none; line-height: 1; }
-.listen-content .section-description { max-width: 48ch; }
+.listen-content .section-description { max-width: none; }
 .listen-detail { color: var(--quiet); font-size: .9rem; margin: var(--space-sm) 0 0; }
-.listen-content .button-pill { min-height: 44px; gap: .55rem; margin-top: var(--space-lg); }
+.listen-content .button-pill { min-height: 44px; margin-top: var(--space-lg); }
 
 .early-section { align-items: center; }
 .early-panel {
@@ -527,16 +527,9 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 }
 .early-form .button-pill {
   justify-self: start;
-  min-height: 3rem;
+  min-height: 44px;
   margin-top: .3rem;
-  padding-inline: 1.25rem;
-  border-color: #79b5a4;
-  background: #79b5a4;
-  color: #0c211b;
-  font: inherit;
-  font-weight: 600;
 }
-.early-form .button-pill:disabled { cursor: not-allowed; }
 .form-note { margin: .8rem 0 0; color: var(--soft); font-size: .9375rem; line-height: 1.5; }
 .early-purchase, .early-preview { color: var(--quiet); font-size: .8125rem; }
 .early-preview { margin-top: .3rem; }
