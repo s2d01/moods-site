@@ -10,15 +10,22 @@ interface Props {
 const { lang, copy } = Astro.props;
 const englishUrl = getRelativeLocaleUrl("en");
 const italianUrl = getRelativeLocaleUrl("it");
+const onPrivacy = /\/privacy\/?$/.test(Astro.url.pathname);
+const homeUrl = lang === "it" ? italianUrl : englishUrl;
+
 ---
 
 <header class="site-top">
   <a class="brand-mark" href={lang === "it" ? italianUrl : englishUrl} aria-label={copy.header.homeLabel}>
     <img src="/moods-wordmark.png" alt="MOODS" width="675" height="115" />
   </a>
+  <nav class="site-top-links" aria-label={lang === "it" ? "Navigazione principale" : "Main navigation"}>
+    <a href={lang === "it" ? "/manual/index.html" : "/manual/en/index.html"}>{lang === "it" ? "Manuale" : "User Guide"}</a>
+    <a href={onPrivacy ? `${homeUrl}#early-access` : "#early-access"}>Early Access</a>
+  </nav>
   <nav class="language-switch" aria-label={copy.header.languageLabel}>
-    <a href={englishUrl} lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+    <a href={onPrivacy ? "/privacy/" : englishUrl} lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
     <span aria-hidden="true">/</span>
-    <a href={italianUrl} lang="it" aria-current={lang === "it" ? "page" : undefined}>IT</a>
+    <a href={onPrivacy ? "/it/privacy/" : italianUrl} lang="it" aria-current={lang === "it" ? "page" : undefined}>IT</a>
   </nav>
 </header>

@@ -1,0 +1,46 @@
+---
+import type { PageCopy } from "../i18n/en";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { signupEndpoint } from "../early-access";
+
+interface Props {
+  lang: "en" | "it";
+  copy: PageCopy;
+}
+
+const { lang, copy } = Astro.props;
+const it = lang === "it";
+const title = it ? "Informativa privacy" : "Privacy notice";
+const pageCopy = { ...copy, meta: { title: `MOODS · ${title}`, description: it ? "Come MOODS usa i dati del modulo Early Access." : "How MOODS uses Early Access form data." } };
+---
+<SiteLayout lang={lang} copy={pageCopy}>
+  <article class="privacy-content">
+    <p class="privacy-label">MOODS</p>
+    <h1>{title}</h1>
+    <p class="privacy-lead">{it ? "Questa informativa riguarda il sito MOODS e il modulo Early Access." : "This notice covers the MOODS website and its Early Access form."}</p>
+    {!signupEndpoint && <p class="privacy-preview">{it ? "Bozza per l’anteprima. Le iscrizioni non sono attive qui." : "Preview draft. Sign-ups are not active here."}</p>}
+
+    <h2>{it ? "Chi gestisce i dati" : "Who handles your data"}</h2>
+    <p>{it ? "Il titolare del trattamento è Simone Cappelli (S2D01). Puoi scrivere a" : "The data controller is Simone Cappelli (S2D01). You can reach him at"} <a href="mailto:moods@s2d01.org">moods@s2d01.org</a>.</p>
+
+    <h2>{it ? "Quali dati usiamo e perché" : "What we collect and why"}</h2>
+    <p>{it ? "Per iscriverti servono nome e indirizzo email. Se vuoi, puoi anche indicare in che veste ti interessa MOODS. Usiamo queste informazioni per gestire l’iscrizione, inviarti il benvenuto e avvisarti dell’apertura della prossima beta. La base giuridica è il tuo consenso, che puoi revocare in qualsiasi momento scrivendoci. L’iscrizione è volontaria; senza nome ed email non possiamo registrarla." : "To sign up, we need your name and email address. You may also tell us how you’re interested in using MOODS. We use this information to manage your sign-up, send a welcome message and let you know when the next beta opens. The legal basis is your consent, which you can withdraw at any time by emailing us. Signing up is voluntary; without a name and email address, we cannot register you."}</p>
+
+    <h2>{it ? "Come gestiamo le iscrizioni" : "How we manage sign-ups"}</h2>
+    <p>{it ? "Usiamo Formspree per ricevere il modulo, la posta Gmail per le notifiche e il COS di MOODS per gestire l’elenco. Formspree indica che può trattare dati negli Stati Uniti." : "We use Formspree to receive the form, Gmail for email notifications and the MOODS COS to manage the list. Formspree states that it may process data in the United States."} <a href="https://formspree.io/legal/privacy-policy/">{it ? "Informativa di Formspree" : "Formspree’s privacy policy"}</a>.</p>
+
+    <p>{it ? "Dopo l’invio Formspree può mostrare un controllo antispam sul proprio sito. Se succede, il servizio può trattare dati tecnici come l’indirizzo IP e informazioni sul browser." : "After submission, Formspree may show an anti-spam check on its own website. If it does, the service may process technical data such as your IP address and browser information."}</p>
+    <p>{it ? "Formspree e Gmail possono trattare dati fuori dallo Spazio economico europeo. Le loro informative descrivono le condizioni e le garanzie applicabili." : "Formspree and Gmail may process data outside the European Economic Area. Their privacy notices explain the applicable terms and safeguards."} <a href="https://policies.google.com/privacy">{it ? "Informativa di Google" : "Google’s privacy policy"}</a>.</p>
+
+    <h2>{it ? "Per quanto tempo conserviamo i dati" : "How long we keep your data"}</h2>
+    <p>{it ? "Conserviamo le email e i dati d’iscrizione sotto il nostro controllo per un massimo di 12 mesi dalla chiusura dell’Early Access. Puoi chiedere di cancellare l’iscrizione anche prima. Potremmo conservare i dati più a lungo solo se necessario per un obbligo di legge o per far valere o difendere un diritto. I fornitori possono applicare periodi diversi ai propri dati tecnici." : "We keep emails and sign-up records under our control for no more than 12 months after Early Access closes. You can ask us to remove your sign-up sooner. We may keep data longer only if needed to comply with a legal obligation or to establish or defend a legal claim. Service providers may apply different periods to their own technical data."}</p>
+
+    <h2>{it ? "Cookie e link esterni" : "Cookies and external links"}</h2>
+    <p>{it ? "Questa versione del sito non usa Google Analytics né strumenti pubblicitari. I link a YouTube e Discord aprono siti esterni, che applicano le loro informative." : "This version of the site does not use Google Analytics or advertising trackers. Links to YouTube and Discord open external websites with their own privacy policies."}</p>
+
+    <p>{it ? "Il sito è ospitato su GitHub Pages, che registra gli indirizzi IP a fini di sicurezza." : "The site is hosted on GitHub Pages, which logs IP addresses for security."} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{it ? "Informativa di GitHub" : "GitHub’s privacy statement"}</a>.</p>
+
+    <h2>{it ? "I tuoi diritti" : "Your rights"}</h2>
+    <p>{it ? "Scrivi a" : "Email"} <a href="mailto:moods@s2d01.org">moods@s2d01.org</a> {it ? "per chiedere accesso, rettifica o cancellazione dei tuoi dati, oppure per esercitare gli altri diritti previsti dal GDPR. Puoi anche presentare un reclamo al" : "to request access to, correction or deletion of your data, or to exercise your other rights under the GDPR. You can also lodge a complaint with the"} <a href="https://www.garanteprivacy.it/">{it ? "Garante per la protezione dei dati personali" : "Italian Data Protection Authority"}</a>.</p>
+  </article>
+</SiteLayout>

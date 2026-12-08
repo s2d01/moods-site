@@ -18,6 +18,8 @@ const currentYear = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={copy.meta.description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="theme-color" content="#090b0b" />
     <title>{copy.meta.title}</title>
   </head>
@@ -26,9 +28,14 @@ const currentYear = new Date().getFullYear();
     <main class="site-main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <span>{copy.footer.brand}</span>
-      <span>{currentYear}</span>
+    <footer id="site-footer" class="site-footer">
+      <p class="footer-brand">{copy.footer.brand} <span>© {currentYear}</span></p>
+      <nav class="footer-links" aria-label={lang === "it" ? "Link utili" : "Useful links"}>
+        <a href="https://www.youtube.com/channel/UCUPDBYn2XEvgqfWk3-991NA" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://discord.gg/YKDEmfV6CC" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="mailto:moods@s2d01.org">{lang === "it" ? "Contatti" : "Contact"}</a>
+        <a href={lang === "it" ? "/it/privacy/" : "/privacy/"} target="_blank" rel="noopener">Privacy</a>
+      </nav>
     </footer>
   </body>
 </html>

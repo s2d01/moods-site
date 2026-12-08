@@ -1,6 +1,7 @@
 ---
 import type { PageCopy } from "../i18n/en";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { signupEndpoint, interestValues } from "../early-access";
 import { Image } from "astro:assets";
 import moodsUi from "../assets/moods-ui.png";
 import moodsLibrary from "../assets/moods-library.png";
@@ -35,15 +36,31 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="system" class="content-section screen-section" aria-labelledby="system-title">
-    <h2 id="system-title">{copy.system.title}</h2>
-    <p class="section-description">{copy.system.description}</p>
-    <div class="row-list">
-      {copy.system.roles.map((role) => (
-        <article class="text-row">
-          <h3>{role.name}</h3>
-          <p>{role.description}</p>
-        </article>
-      ))}
+    <div class="system-layout">
+      <div class="system-copy">
+        <h2 id="system-title">{copy.system.title}</h2>
+        <p class="section-description">{copy.system.description}</p>
+        <div class="row-list">
+          {copy.system.roles.map((role) => (
+            <article class="text-row">
+              <h3>{role.name}</h3>
+              <p>{role.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <figure class="system-visual">
+        <img
+          src="/moods-project-layers.png"
+          width="614"
+          height="826"
+          loading="lazy"
+          decoding="async"
+          alt={lang === "it"
+            ? "Pannello Projects di MOODS: il progetto Ambient è aperto e mostra le cartelle L0, L1 e L2."
+            : "MOODS Projects panel: the expanded Ambient project shows its L0, L1 and L2 folders."}
+        />
+      </figure>
     </div>
     <div class="section-scroll">
       <a class="scroll-cue" href="#workflow" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
@@ -53,11 +70,28 @@ const { lang, copy } = Astro.props;
   <section id="workflow" class="content-section screen-section" aria-labelledby="workflow-title">
     <h2 id="workflow-title">{copy.workflow.title}</h2>
     <p class="section-description">{copy.workflow.description}</p>
-    <div class="row-list">
-      {copy.workflow.steps.map((step) => (
-        <article class="text-row">
-          <h3>{step.name}</h3>
-          <p>{step.description}</p>
+    <div class="row-list workflow-list">
+      {copy.workflow.steps.map((step, index) => (
+        <article class="workflow-row">
+          <div class="text-row workflow-step-copy">
+            <h3>{step.name}</h3>
+            <p>{step.description}</p>
+          </div>
+          <figure class="workflow-visual">
+            {index === 0 ? (
+              <img src="/workflow/choose-archive.jpg" width="980" height="322" loading="lazy" decoding="async"
+                alt={lang === "it" ? "Un file selezionato in Archive, con la forma d’onda dell’anteprima." : "A selected file in Archive with its preview waveform."} />
+            ) : index === 1 ? (
+              <img src="/workflow/shape-controls.jpg" width="960" height="234" loading="lazy" decoding="async"
+                alt={lang === "it" ? "I controlli Density, Random, Dark e Rate nell’Engine." : "The Density, Random, Dark and Rate controls in the Engine."} />
+            ) : (
+              <video class="workflow-loop" controls muted loop playsinline preload="none" width="840" height="336"
+                poster="/workflow/evolve-layers.jpg"
+                aria-label={lang === "it" ? "Due layer in riproduzione, con una dissolvenza su uno dei due." : "Two layers during playback, with one fading while the other continues."}>
+                <source src="/workflow/evolve-layers.mp4" type="video/mp4" />
+              </video>
+            )}
+          </figure>
         </article>
       ))}
     </div>
@@ -68,19 +102,57 @@ const { lang, copy } = Astro.props;
 
   <section id="interface" class="content-section interface-section screen-section" aria-labelledby="interface-title">
     <h2 id="interface-title">{copy.interface.title}</h2>
-    <div class="interface-gallery">
-      <figure class="interface-item">
-        <Image src={moodsUi} alt={copy.interface.gallery[0].alt} width={1600} height={1035} format="webp" quality={72} loading="lazy" />
-      </figure>
-      <figure class="interface-item">
-        <Image src={moodsLibrary} alt={copy.interface.gallery[1].alt} width={1600} height={1102} format="webp" quality={72} loading="lazy" />
-      </figure>
-      <figure class="interface-item">
-        <Image src={moodsAnalyzerLab} alt={copy.interface.gallery[2].alt} width={1600} height={734} format="webp" quality={72} loading="lazy" />
-      </figure>
-      <figure class="interface-item">
-        <Image src={moodsFileEditor} alt={copy.interface.gallery[3].alt} width={1600} height={782} format="webp" quality={72} loading="lazy" />
-      </figure>
+    <div class="interface-gallery" data-interface-gallery>
+      <div class="interface-track" id="interface-track">
+        {[
+          { image: moodsUi, height: 1035, crop: "none" },
+          { image: moodsLibrary, height: 1102, crop: "inset(0 0.8% 0 0)" },
+          { image: moodsAnalyzerLab, height: 734, crop: "inset(1.2% 1.15% 0 0.55%)" },
+          { image: moodsFileEditor, height: 782, crop: "inset(1.1% 0.65% 1.1% 0.65%)" },
+          { image: "/moods-projects.png", height: 1103, crop: "none" },
+          { image: "/moods-edit-curation.png", height: 1483, crop: "none" },
+        ].map(({ image, height, crop }, index) => (
+          <a class="interface-item" href={typeof image === "string" ? image : image.src} target="_blank" rel="noopener"
+            data-image-alt={copy.interface.gallery[index].alt}
+            data-image-crop={crop} style={`--interface-crop: ${crop}`}>
+            <span class="interface-thumb">
+              {image === "/moods-projects.png" ? (
+                <svg class="interface-projects-crop" viewBox="0 0 3086 2146" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <svg width="3086" height="2146" overflow="hidden">
+                    <image href={image} x="-28" width="3114" height="2146" />
+                  </svg>
+                </svg>
+              ) : (
+                <Image src={image} alt="" width={1440} height={Math.round(height * 0.9)}
+                  format="webp" quality={76} loading="lazy" />
+              )}
+            </span>
+            <span class="interface-label">{copy.interface.gallery[index].label}</span>
+          </a>
+        ))}
+      </div>
+      <div class="interface-dots" role="group"
+        aria-label={lang === "it" ? "Scegli una schermata" : "Choose a screenshot"} hidden>
+        {copy.interface.gallery.map(({ label }, index) => (
+          <button type="button" class="interface-dot" data-gallery-index={index}
+            aria-controls="interface-track" aria-current={index === 0 ? "true" : undefined}
+            aria-label={label}></button>
+        ))}
+      </div>
+      <dialog class="interface-preview" aria-labelledby="interface-preview-title">
+        <div class="interface-preview-bar">
+          <h3 id="interface-preview-title"></h3>
+          <form method="dialog">
+            <button type="submit" autofocus>{lang === "it" ? "Chiudi" : "Close"} <span aria-hidden="true">×</span></button>
+          </form>
+        </div>
+        <img alt="" decoding="async" />
+        <svg class="interface-projects-crop" viewBox="0 0 3086 2146" role="img" aria-labelledby="interface-preview-title" hidden>
+          <svg width="3086" height="2146" overflow="hidden">
+            <image href="/moods-projects.png" x="-28" width="3114" height="2146" />
+          </svg>
+        </svg>
+      </dialog>
     </div>
     <div class="section-scroll">
       <a class="scroll-cue" href="#uses" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
@@ -88,15 +160,22 @@ const { lang, copy } = Astro.props;
   </section>
 
   <section id="uses" class="content-section screen-section" aria-labelledby="uses-title">
-    <h2 id="uses-title">{copy.uses.title}</h2>
-    <p class="section-description">{copy.uses.description}</p>
-    <div class="row-list use-list">
-      {copy.uses.items.map((item) => (
-        <article class="text-row">
-          <h3>{item.name}</h3>
-          <p>{item.description}</p>
-        </article>
-      ))}
+    <div class="uses-layout">
+      <div class="uses-sea">
+        <video class="uses-sea-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/uses/deep-blue-wide.mp4"></video>
+      </div>
+      <div class="uses-content">
+        <h2 id="uses-title">{copy.uses.title}</h2>
+        <p class="section-description">{copy.uses.description}</p>
+        <div class="row-list use-list">
+          {copy.uses.items.map((item) => (
+            <article class="text-row">
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
     <div class="section-scroll">
       <a class="scroll-cue" href="#quote" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
@@ -105,38 +184,50 @@ const { lang, copy } = Astro.props;
 
   <section id="quote" class="quote-section screen-section" aria-labelledby="quote-title">
     <h2 id="quote-title" class="visually-hidden">{copy.quote.attribution}</h2>
-    <blockquote lang={lang === "it" ? "it" : "en"}>
-      {lang === "it" ? copy.quote.original : copy.quote.translation}
-    </blockquote>
-    <p class="quote-attribution">— {copy.quote.attribution}</p>
+    <div class="quote-content">
+      <blockquote lang={lang === "it" ? "it" : "en"}>
+        {lang === "it" ? copy.quote.original : copy.quote.translation}
+      </blockquote>
+      <p class="quote-attribution">— {copy.quote.attribution}</p>
+    </div>
     <div class="section-scroll">
       <a class="scroll-cue" href="#early-access" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <section class="content-section early-section screen-section" id="early-access" aria-labelledby="early-title">
-    <h2 id="early-title">{copy.earlyAccess.title}</h2>
-    <p class="section-description">{copy.earlyAccess.description}</p>
-    <!-- TODO: set the approved Early Access destination here before enabling submission. -->
-    <form class="early-form" onsubmit="return false;">
-      <div class="form-field">
-        <label for="name">{copy.earlyAccess.nameLabel}</label>
-        <input id="name" name="name" type="text" placeholder={copy.earlyAccess.namePlaceholder} autocomplete="name" />
-      </div>
-      <div class="form-field">
-        <label for="email">{copy.earlyAccess.emailLabel}</label>
-        <input id="email" name="email" type="email" placeholder={copy.earlyAccess.emailPlaceholder} autocomplete="email" />
-      </div>
-      <div class="form-field">
-        <label for="interest">{copy.earlyAccess.interestLabel}</label>
-        <select id="interest" name="interest">
-          <option value="">{copy.earlyAccess.interestPlaceholder}</option>
-          {copy.earlyAccess.interestOptions.map((option) => <option value={option}>{option}</option>)}
-        </select>
-      </div>
-      <button class="button-pill" type="submit" aria-disabled="true">{copy.earlyAccess.submitLabel}</button>
+    <div class="early-panel">
+      <h2 id="early-title">{copy.earlyAccess.title}</h2>
+      <p class="section-description">{copy.earlyAccess.description}</p>
+      <form class="early-form" action={signupEndpoint} method="post" onsubmit={signupEndpoint ? undefined : "return false;"}>
+        <div class="form-field">
+          <label for="name">{copy.earlyAccess.nameLabel}</label>
+          <input id="name" name="name" type="text" placeholder={copy.earlyAccess.namePlaceholder} autocomplete="name" required />
+        </div>
+        <div class="form-field">
+          <label for="email">{copy.earlyAccess.emailLabel}</label>
+          <input id="email" name="email" type="email" placeholder={copy.earlyAccess.emailPlaceholder} autocomplete="email" required />
+        </div>
+        <div class="form-field">
+          <label for="interest">{copy.earlyAccess.interestLabel}</label>
+          <select id="interest" name="interest">
+            <option value="" selected disabled>{copy.earlyAccess.interestPlaceholder}</option>
+            {copy.earlyAccess.interestOptions.map((option, index) => <option value={interestValues[index]}>{option}</option>)}
+          </select>
+        </div>
+        <button class="button-pill" type="submit" disabled={!signupEndpoint} aria-describedby={signupEndpoint ? undefined : "early-preview-note"}>{copy.earlyAccess.submitLabel}</button>
+
+      </form>
       <p class="form-note">{copy.earlyAccess.submitNote}</p>
-    </form>
+      <p class="form-note early-privacy">
+        {signupEndpoint && (lang === "it" ? "Iscrivendoti, acconsenti a ricevere queste email. " : "By signing up, you agree to receive these emails. ")}
+        <a href={lang === "it" ? "/it/privacy/" : "/privacy/"} target="_blank" rel="noopener">
+          {lang === "it" ? "Informativa privacy Early Access" : "Early Access privacy notice"}
+        </a>
+      </p>
+      <p class="form-note early-purchase">{copy.earlyAccess.purchaseNote}</p>
+      {!signupEndpoint && <p class="form-note early-preview" id="early-preview-note">{copy.earlyAccess.previewNote}</p>}
+    </div>
   </section>
 </SiteLayout>
 
@@ -145,6 +236,37 @@ const { lang, copy } = Astro.props;
   const heroSource = heroVideo?.querySelector("source");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const sea = document.querySelector<HTMLVideoElement>(".uses-sea-video");
+  const wideUses = window.matchMedia("(min-width: 901px)");
+  if (sea && "IntersectionObserver" in window) {
+    let visible = false;
+    const syncSea = () => {
+      if (!wideUses.matches || reducedMotion.matches || !visible || document.hidden) {
+        sea.pause();
+        return;
+      }
+      if (!sea.hasAttribute("src") && sea.dataset.src) sea.src = sea.dataset.src;
+      sea.play().catch(() => {});
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncSea();
+    }, { threshold: 0.1 }).observe(sea);
+    wideUses.addEventListener("change", syncSea);
+    reducedMotion.addEventListener("change", syncSea);
+    document.addEventListener("visibilitychange", syncSea);
+  }
+
+  const workflowLoop = document.querySelector<HTMLVideoElement>(".workflow-loop");
+  if (workflowLoop && !reducedMotion.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      if (!reducedMotion.matches) workflowLoop.play().catch(() => {});
+    }, { threshold: 0.55 });
+    observer.observe(workflowLoop);
+  }
+
   if (heroVideo && heroSource && !reducedMotion.matches) {
     const sourcePath = heroSource.dataset.src;
     if (sourcePath) {
@@ -152,5 +274,104 @@ const { lang, copy } = Astro.props;
       heroVideo.load();
       heroVideo.play().catch(() => {});
     }
+  }
+</script>
+
+
+<script>
+  const gallery = document.querySelector<HTMLElement>("[data-interface-gallery]");
+  const track = gallery?.querySelector<HTMLElement>(".interface-track");
+  const dialog = gallery?.querySelector<HTMLDialogElement>(".interface-preview");
+  const title = dialog?.querySelector<HTMLElement>("h3");
+  const photo = dialog?.querySelector<HTMLImageElement>("img");
+  const projectsCrop = dialog?.querySelector<SVGElement>(".interface-projects-crop");
+  if (gallery && track && dialog && title && photo && projectsCrop) {
+    const dots = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-index]"));
+    const dotBar = gallery.querySelector<HTMLElement>(".interface-dots");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = 0;
+    let visible = false;
+    let manual = false;
+    let hovering = false;
+    let timer: number | undefined;
+    if (dotBar) dotBar.hidden = false;
+
+    function goTo(index: number, smooth = !motion.matches) {
+      track!.scrollTo({ left: index * track!.clientWidth, behavior: smooth ? "smooth" : "instant" });
+    }
+    function refreshTimer() {
+      window.clearTimeout(timer);
+      if (motion.matches || !visible || manual || hovering || document.hidden ||
+        gallery!.contains(document.activeElement) || dialog!.open) return;
+      timer = window.setTimeout(() => {
+        const next = (active + 1) % dots.length;
+        goTo(next, next !== 0);
+      }, 7000);
+    }
+    function syncDots() {
+      const index = Math.max(0, Math.min(dots.length - 1, Math.round(track!.scrollLeft / track!.clientWidth)));
+      if (index === active) return;
+      active = index;
+      dots.forEach((dot, i) => {
+        if (i === active) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      refreshTimer();
+    }
+    dots.forEach((dot, index) => dot.addEventListener("click", () => {
+      manual = true;
+      refreshTimer();
+      goTo(index);
+    }));
+    track.addEventListener("scroll", syncDots, { passive: true });
+    track.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") {
+        manual = true;
+        refreshTimer();
+      }
+    });
+    gallery.addEventListener("pointerenter", (event) => {
+      hovering = event.pointerType !== "touch";
+      refreshTimer();
+    });
+    gallery.addEventListener("pointerleave", () => { hovering = false; refreshTimer(); });
+    gallery.addEventListener("focusin", refreshTimer);
+    gallery.addEventListener("focusout", () => queueMicrotask(refreshTimer));
+    document.addEventListener("visibilitychange", refreshTimer);
+    motion.addEventListener("change", refreshTimer);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = Boolean(entry?.isIntersecting);
+        refreshTimer();
+      }, { threshold: 0.55 }).observe(track);
+    }
+
+    let trigger: HTMLAnchorElement | null = null;
+    const supportsDialog = typeof dialog.showModal === "function";
+    gallery.querySelectorAll<HTMLAnchorElement>(".interface-item").forEach((item) => {
+      if (supportsDialog) item.setAttribute("aria-haspopup", "dialog");
+      item.addEventListener("click", (event) => {
+        if (!supportsDialog || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = item;
+        title.textContent = item.querySelector(".interface-label")?.textContent ?? "";
+        photo.alt = item.dataset.imageAlt ?? "";
+        photo.style.setProperty("--interface-crop", item.dataset.imageCrop ?? "none");
+        const isProjects = item.querySelector(".interface-projects-crop") !== null;
+        projectsCrop.toggleAttribute("hidden", !isProjects);
+        photo.hidden = isProjects;
+        if (!isProjects) photo.src = item.href;
+        dialog.showModal();
+        refreshTimer();
+      });
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      trigger?.focus({ preventScroll: true });
+      trigger = null;
+      refreshTimer();
+    });
   }
 </script>
