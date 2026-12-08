@@ -1,0 +1,65 @@
+docs_dir: docs-en
+site_dir: site-en
+site_name: MOODS · User Guide
+site_description: A practical guide to MOODS for macOS, beta 0.1.3.
+use_directory_urls: false
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  font: false
+  features:
+    - navigation.sections
+    - navigation.footer
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Follow the system theme
+plugins:
+  - offline
+  - search:
+      lang: en
+extra:
+  generator: false
+  polyfills:
+    # iframe-worker 1.0.4 (MIT), served with the manual.
+    - stili/iframe-worker.js
+extra_css:
+  - stili/moods.css
+markdown_extensions:
+  - attr_list
+  - admonition
+  - toc:
+      permalink: true
+nav:
+  - Start here: index.md
+  - Getting started:
+    - Your first listening session: primo-ascolto.md
+    - Archive and projects: archive.md
+  - Create and listen:
+    - Engine, Discovery and Trajectory: engine.md
+    - Save, record and use a DAW: patch-e-registrazione.md
+  - Troubleshooting:
+    - Troubleshooting and diagnostics: diagnostica.md
+validation:
+  links:
+    anchors: warn
+    not_found: warn

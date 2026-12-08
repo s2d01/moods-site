@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "astro": "astro",
-    "build": "astro build"
+    "build": "astro build",
+    "build:manual": "sh manual-source/build-manuale.sh && ditto manual-source/site public/manual"
   },
   "dependencies": {
     "astro": "7.4.4"

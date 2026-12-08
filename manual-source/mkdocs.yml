@@ -1,0 +1,63 @@
+site_name: MOODS · Manuale
+site_description: Guida pratica a MOODS per macOS, beta 0.1.3.
+use_directory_urls: false
+theme:
+  name: material
+  custom_dir: overrides
+  language: it
+  font: false
+  features:
+    - navigation.sections
+    - navigation.footer
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Passa al tema chiaro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Passa al tema scuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Segui il tema del sistema
+plugins:
+  - offline
+  - search:
+      lang: it
+extra:
+  generator: false
+  polyfills:
+    # iframe-worker 1.0.4 (MIT), served with the manual.
+    - stili/iframe-worker.js
+extra_css:
+  - stili/moods.css
+markdown_extensions:
+  - attr_list
+  - admonition
+  - toc:
+      permalink: true
+nav:
+  - Inizia qui: index.md
+  - Primi passi:
+    - Il tuo primo ascolto: primo-ascolto.md
+    - Archive e progetti: archive.md
+  - Crea e ascolta:
+    - Engine, Discovery e Trajectory: engine.md
+    - Salva, registra e porta in DAW: patch-e-registrazione.md
+  - Quando qualcosa non va:
+    - Problemi e diagnostica: diagnostica.md
+validation:
+  links:
+    anchors: warn
+    not_found: warn

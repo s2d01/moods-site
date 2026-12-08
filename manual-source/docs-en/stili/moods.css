@@ -1,0 +1,59 @@
+[data-md-color-scheme="default"] {
+  --md-default-bg-color:#fbfaf6;
+  --md-default-fg-color:#182824;
+  --md-default-fg-color--light:#43574e;
+  --md-default-fg-color--lighter:#52695d;
+  --md-default-fg-color--lightest:#e5ebe3;
+  --md-primary-fg-color:#e4ede6;
+  --md-primary-bg-color:#1b342a;
+  --md-accent-fg-color:#1e6350;
+  --md-typeset-a-color:#20604d;
+  --md-footer-bg-color:#e4ede6;
+  --md-footer-bg-color--dark:#dbe8df;
+  --md-footer-fg-color:#1b342a;
+  --md-footer-fg-color--light:#43574e;
+  --md-footer-fg-color--lighter:#52695d;
+  --moods-frame:#c9d8cd;
+  --moods-banner:#f0f3ed;
+  --moods-banner-ink:#1b342a;
+  --moods-banner-line:#dae5da;
+  --moods-search:#fff;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:#151c1a;
+  --md-default-fg-color:#e4eee8;
+  --md-default-fg-color--light:#b7c9c0;
+  --md-default-fg-color--lighter:#91a69c;
+  --md-default-fg-color--lightest:#33453e;
+  --md-primary-fg-color:#202f29;
+  --md-primary-bg-color:#e3eee8;
+  --md-accent-fg-color:#9cddc3;
+  --md-typeset-a-color:#91d0b6;
+  --md-footer-bg-color:#202f29;
+  --md-footer-bg-color--dark:#18241f;
+  --md-footer-fg-color:#e3eee8;
+  --md-footer-fg-color--light:#b7c9c0;
+  --md-footer-fg-color--lighter:#91a69c;
+  --moods-frame:#435950;
+  --moods-banner:#1b2924;
+  --moods-banner-ink:#e3eee8;
+  --moods-banner-line:#354940;
+  --moods-search:#17231e;
+}
+.md-typeset h1 { font-weight:710; letter-spacing:-.03em; color:var(--md-default-fg-color); }
+.md-typeset h2 { font-weight:650; }
+.md-typeset img { border-radius:.6rem; border:1px solid var(--moods-frame); }
+.md-typeset__table { width:100%; }
+.md-typeset .md-button--primary { background:#235e4a; border-color:#235e4a; color:#fff; }
+.md-typeset .md-button--primary:hover,.md-typeset .md-button--primary:focus { background:#184c3a; color:#fff; }
+.md-header { box-shadow:none; border-bottom:1px solid var(--moods-frame); }
+.md-search__form { background:var(--moods-search); }
+.md-banner { background:var(--moods-banner); color:var(--moods-banner-ink); border-bottom:1px solid var(--moods-banner-line); }
+.md-banner__inner { padding-block:.45rem; margin-block:0; }
+.moods-edition,.moods-languages,.moods-edition-end {display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .85rem;}
+.moods-edition {justify-content:space-between;}
+.moods-edition-end {margin-inline-start:auto; justify-content:flex-end; column-gap:1.15rem;}
+.moods-languages a,.moods-back {color:var(--md-typeset-a-color); text-decoration:underline; text-underline-offset:.18em;}
+.moods-languages [aria-current] {font-weight:700;}
+
+.moods-back {font-weight:650; white-space:nowrap;}

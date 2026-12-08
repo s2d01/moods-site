@@ -5,3 +5,7 @@ dist/
 
 # Local build configuration
 .env*.local
+
+# Standalone MkDocs build output; Astro serves public/manual.
+manual-source/site/
+manual-source/site-en/

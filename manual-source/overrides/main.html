@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    (() => {
+      // Keep Material’s palette selector, but keep its choice in this page only.
+      const get = window.__md_get;
+      const set = window.__md_set;
+      let pagePalette = { index: 0, color: { media: "(prefers-color-scheme)" } };
+      window.__md_get = (key, ...args) =>
+        key === "__palette" ? JSON.parse(JSON.stringify(pagePalette)) : get(key, ...args);
+      window.__md_set = (key, value, ...args) => {
+        if (key === "__palette") pagePalette = value;
+        else set(key, value, ...args);
+      };
+      // Remove only the two palette preferences saved by earlier versions.
+      try {
+        localStorage.removeItem("/manual/.__palette");
+        localStorage.removeItem("/manual/en/.__palette");
+      } catch {}
+    })();
+  </script>
+{% endblock %}
+
+{% block announce %}
+  <div class="moods-edition">
+    <span class="moods-edition-label">{{ "Guida per MOODS – macOS" if config.theme.language == "it" else "MOODS guide – macOS" }} · Beta 0.1.3</span>
+    <div class="moods-edition-end">
+      {% set current = page.url if page and page.url else "index.html" %}
+      {% if config.theme.language == "it" %}
+        <span class="moods-languages"><span aria-current="true">Italiano</span><a href="en/{{ current }}" hreflang="en" lang="en">English</a></span>
+      {% else %}
+        <span class="moods-languages"><a href="../{{ current }}" hreflang="it" lang="it">Italiano</a><span aria-current="true">English</span></span>
+      {% endif %}
+      {% set home_path = "/it/" if config.theme.language == "it" else "/" %}
+      <a class="moods-back" href="https://moods.s2d01.org/" data-moods-site-home="{{ home_path }}">
+        <span aria-hidden="true">←</span> {{ "Torna al sito MOODS" if config.theme.language == "it" else "Back to the MOODS site" }}
+      </a>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const link = document.querySelector("[data-moods-site-home]");
+      const isLocal = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+      if (link && (isLocal || location.hostname === "moods.s2d01.org") && location.pathname.startsWith("/manual/")) {
+        link.href = new URL(link.dataset.moodsSiteHome, location.origin).href;
+      }
+    })();
+  </script>
+{% endblock %}
