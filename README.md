@@ -3,7 +3,7 @@
 This branch is the static GitHub Pages output for https://moods.s2d01.org/.
 
 Astro source: https://github.com/s2d01/moods-site/tree/astro-source
-Build revision: bf910659314429196713b4fae3b8e45bb7781b94.
+Build revision: 1bdd7ea93766441d9f80a043b8920f516b5a58c0.
 
 Run npm ci and npm run astro -- build with PUBLIC_EARLY_ACCESS_FORM_URL set to the approved Formspree endpoint. Development and builds without the endpoint keep submissions off. No Google Analytics is installed.
 
