@@ -15,7 +15,7 @@ export const it = {
     title: "MOODS",
     subtitle: ["Suono senza timeline.", "I tuoi suoni, in evoluzione."],
     action: "Early Access",
-    audience: "Esplora un'altra dimensione.",
+    audience: "Crea ambienti sonori in evoluzione con i tuoi file audio.",
   },
   system: {
     eyebrow: "Un campo in evoluzione",
@@ -39,7 +39,7 @@ export const it = {
   },
   interface: {
     eyebrow: "Dentro lo strumento",
-    title: "Un luogo da esplorare.",
+    title: "Esplora un’altra dimensione.",
     gallery: [
       { label: "Motore", alt: "Interfaccia del motore di generazione sonora MOODS" },
       { label: "Libreria", alt: "Esplorazione della libreria audio di MOODS" },

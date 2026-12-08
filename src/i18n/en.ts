@@ -13,7 +13,7 @@ export const en = {
     title: "MOODS",
     subtitle: ["Sound without a timeline.", "Your sounds, evolving."],
     action: "Early Access",
-    audience: "Explore another dimension.",
+    audience: "Create evolving soundscapes from your own audio files.",
   },
   system: {
     eyebrow: "One evolving field",
@@ -37,7 +37,7 @@ export const en = {
   },
   interface: {
     eyebrow: "Inside the instrument",
-    title: "A place to explore.",
+    title: "Explore another dimension.",
     gallery: [
       { label: "Engine", alt: "MOODS sound generation engine interface" },
       { label: "Library", alt: "MOODS audio library browser" },
