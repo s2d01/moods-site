@@ -1,20 +1,10 @@
-# MOODS site
+# MOODS website
 
-Landing page for MOODS — Evolving Sound Design Engine.
+This branch is the static GitHub Pages output for https://moods.s2d01.org/.
 
-Custom domain target:
+Astro source: https://github.com/s2d01/moods-site/tree/astro-source
+Build revision: 1d388ba55907bd448e94b51ac1d34e6932cbe80b.
 
-moods.s2d01.org
+Run npm ci and npm run astro -- build with PUBLIC_EARLY_ACCESS_FORM_URL set to the approved Formspree endpoint. Development and builds without the endpoint keep submissions off. No Google Analytics is installed.
 
-## Optional website analytics
-
-- GA4 property: MOODS — Website, under the existing S2D01 account.
-- Web stream: MOODS landing page, ID 16191419550.
-- Measurement ID: G-L6DPMYNZL8.
-- `analytics.js` loads Google Analytics only after explicit opt-in on the production hostname.
-- Analytics preferences in the footer lets visitors reject or withdraw consent. Preferences expire after 180 days.
-- Advertising consent remains denied; Google signals and ad personalization are disabled.
-- Enhanced measurement is disabled in the stream. The website sends page views and the fixed events `early_access_click`, `youtube_click`, and `discord_click`.
-- No form values are read by the analytics code. Early Access clicks are interest signals, not confirmed subscriptions; Formspree is the source for confirmed submissions.
-- Page URL query strings/fragments are excluded and referrers are reduced to their origin.
-- Analytics is website-only; this does not add telemetry to the MOODS macOS application.
+The previous public site is preserved at tag sito-vecchio-2026. To restore it, revert the release commit on main. Keep the existing CNAME, verification file and .nojekyll.
