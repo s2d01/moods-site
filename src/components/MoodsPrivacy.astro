@@ -38,6 +38,8 @@ const pageCopy = { ...copy, meta: { title: `MOODS · ${title}`, description: it 
     <h2>{it ? "Cookie e link esterni" : "Cookies and external links"}</h2>
     <p>{it ? "Questa versione del sito non usa Google Analytics né strumenti pubblicitari. I link a YouTube e Discord aprono siti esterni, che applicano le loro informative." : "This version of the site does not use Google Analytics or advertising trackers. Links to YouTube and Discord open external websites with their own privacy policies."}</p>
 
+    <p>{it ? "Il manuale usa la memoria locale del browser (localStorage) per ricordare il tema chiaro, scuro o automatico. Salva solo l’impostazione del tema, separatamente per il manuale italiano e quello inglese. Questo valore resta nel browser: non viene inviato a MOODS o ad altri servizi e puoi rimuoverlo cancellando i dati del sito dal browser." : "The guide uses your browser’s local storage to remember the light, dark or automatic theme. It stores only the display setting, separately for the Italian and English guides. This value stays in your browser: it is not sent to MOODS or other services, and you can remove it by clearing the site data in your browser."}</p>
+
     <p>{it ? "Il sito è ospitato su GitHub Pages, che registra gli indirizzi IP a fini di sicurezza." : "The site is hosted on GitHub Pages, which logs IP addresses for security."} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{it ? "Informativa di GitHub" : "GitHub’s privacy statement"}</a>.</p>
 
     <h2>{it ? "I tuoi diritti" : "Your rights"}</h2>
