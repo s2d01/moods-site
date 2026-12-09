@@ -49,7 +49,7 @@ export const en = {
   },
   uses: {
     eyebrow: "Where it can go",
-    title: "Where sound takes shape.",
+    title: "MOODS in action",
     description: "In the studio, in a gallery or in a shared space, the sounds you choose give each scene its character.",
     items: [
       { name: "Sound design and composition", description: "Combine your sounds, try unexpected pairings and record what you want to use in a piece of music, a video or a performance." },

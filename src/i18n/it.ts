@@ -51,7 +51,7 @@ export const it = {
   },
   uses: {
     eyebrow: "Dove può andare",
-    title: "Dove prende forma.",
+    title: "MOODS in azione",
     description: "In studio, in mostra o in uno spazio condiviso: il carattere del suono dipende dal materiale che scegli.",
     items: [
       { name: "Sound design e composizione", description: "Combina i tuoi suoni, prova accostamenti inattesi e registra quelli che vuoi portare in un brano, in un video o in una performance." },
