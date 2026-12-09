@@ -611,6 +611,36 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
   .quote-section blockquote { font-size: clamp(1.4rem, 6.4vw, 2rem); }
 }
 
+/* Keep explanatory text readable when the phone is held upright. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .site-top-links a,
+  .language-switch { font-size: 1rem; }
+
+  .hero-headline { line-height: 1.35; }
+  .hero-headline span { white-space: normal; }
+  .hero-audience,
+  .section-description,
+  .text-row p {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  .hero .button-pill,
+  .button-pill,
+  .form-field label,
+  .form-field input,
+  .form-field select { font-size: 1.0625rem; }
+  .button-pill { min-height: 44px; }
+
+  .form-note,
+  .listen-detail,
+  .quote-attribution,
+  .interface-label { font-size: 1rem; }
+  .early-purchase,
+  .early-preview,
+  .site-footer { font-size: 0.9375rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
