@@ -640,6 +640,13 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
   .early-preview,
   .site-footer { font-size: 0.9375rem; }
 
+  /* A section reached by its arrow fills the visible area under the header. */
+  .quote-section,
+  .listen-section {
+    min-height: calc(100svh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
+  }
+
   .early-privacy {
     font-size: 1.0625rem;
     line-height: 1.55;
