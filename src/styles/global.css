@@ -441,6 +441,7 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
   overflow: hidden;
   background: #19333a url("/uses/deep-blue-wide.jpg") center / cover no-repeat;
 }
+.uses-sea-mobile { display: none; }
 .uses-sea-video {
   position: absolute;
   inset: 0;
@@ -639,6 +640,15 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
   .early-purchase,
   .early-preview,
   .site-footer { font-size: 0.9375rem; }
+
+  .uses-sea-mobile {
+    position: relative;
+    display: block;
+    height: 7.5rem;
+    margin: var(--space-md) calc(-1 * var(--page-gutter)) 0;
+    overflow: hidden;
+    background: #19333a url("/uses/deep-blue-mobile.jpg") center / cover no-repeat;
+  }
 
   /* A section reached by its arrow fills the visible area under the header. */
   .quote-section,

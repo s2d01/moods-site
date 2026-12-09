@@ -176,6 +176,9 @@ const { lang, copy } = Astro.props;
           ))}
         </div>
       </div>
+      <div class="uses-sea-mobile" aria-hidden="true">
+        <video class="uses-sea-video" muted loop playsinline preload="none" tabindex="-1" data-src="/uses/deep-blue-mobile.mp4"></video>
+      </div>
     </div>
     <div class="section-scroll">
       <a class="scroll-cue" href="#quote" aria-label={lang === "it" ? "Sezione successiva" : "Next section"}><span aria-hidden="true">↓</span></a>
@@ -250,12 +253,13 @@ const { lang, copy } = Astro.props;
   const heroSource = heroVideo?.querySelector("source");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const sea = document.querySelector<HTMLVideoElement>(".uses-sea-video");
-  const wideUses = window.matchMedia("(min-width: 901px)");
-  if (sea && "IntersectionObserver" in window) {
+  function playSeaInView(selector: string, media: string) {
+    const sea = document.querySelector<HTMLVideoElement>(selector);
+    if (!sea || !("IntersectionObserver" in window)) return;
+    const layout = window.matchMedia(media);
     let visible = false;
     const syncSea = () => {
-      if (!wideUses.matches || reducedMotion.matches || !visible || document.hidden) {
+      if (!layout.matches || reducedMotion.matches || !visible || document.hidden) {
         sea.pause();
         return;
       }
@@ -266,10 +270,12 @@ const { lang, copy } = Astro.props;
       visible = entry.isIntersecting;
       syncSea();
     }, { threshold: 0.1 }).observe(sea);
-    wideUses.addEventListener("change", syncSea);
+    layout.addEventListener("change", syncSea);
     reducedMotion.addEventListener("change", syncSea);
     document.addEventListener("visibilitychange", syncSea);
   }
+  playSeaInView(".uses-sea .uses-sea-video", "(min-width: 901px)");
+  playSeaInView(".uses-sea-mobile .uses-sea-video", "(max-width: 700px) and (orientation: portrait)");
 
   const workflowLoop = document.querySelector<HTMLVideoElement>(".workflow-loop");
   if (workflowLoop && !reducedMotion.matches && "IntersectionObserver" in window) {
