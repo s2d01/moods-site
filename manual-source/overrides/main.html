@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 {% block extrahead %}
   {{ super() }}
+  {% if page and page.url %}
+    <link rel="alternate" hreflang="it" href="https://moods.s2d01.org/manual/{{ page.url }}">
+    <link rel="alternate" hreflang="en" href="https://moods.s2d01.org/manual/en/{{ page.url }}">
+    <link rel="alternate" hreflang="x-default" href="https://moods.s2d01.org/manual/en/{{ page.url }}">
+  {% endif %}
   <script>
     (() => {
       // Keep Material’s palette selector, but keep its choice in this page only.

@@ -2,6 +2,7 @@ docs_dir: docs-en
 site_dir: site-en
 site_name: MOODS · User Guide
 site_description: A practical guide to MOODS for macOS, beta 0.1.3.
+site_url: https://moods.s2d01.org/manual/en/
 use_directory_urls: false
 theme:
   name: material

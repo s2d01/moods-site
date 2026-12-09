@@ -1,5 +1,6 @@
 site_name: MOODS · Manuale
 site_description: Guida pratica a MOODS per macOS, beta 0.1.3.
+site_url: https://moods.s2d01.org/manual/
 use_directory_urls: false
 theme:
   name: material
