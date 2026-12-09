@@ -1,3 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://moods.s2d01.org/manual/index.html</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://moods.s2d01.org/manual/archive.html</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://moods.s2d01.org/manual/diagnostica.html</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://moods.s2d01.org/manual/engine.html</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://moods.s2d01.org/manual/patch-e-registrazione.html</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://moods.s2d01.org/manual/primo-ascolto.html</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
 </urlset>

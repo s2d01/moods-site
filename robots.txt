@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moods.s2d01.org/sitemap.xml
