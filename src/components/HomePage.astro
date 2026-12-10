@@ -16,7 +16,7 @@ interface Props {
 const { lang, copy } = Astro.props;
 ---
 
-<SiteLayout lang={lang} copy={copy}>
+<SiteLayout lang={lang} copy={copy} socialPreview>
   <section id="top" class="hero screen-section" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">{copy.hero.title}</h1>
