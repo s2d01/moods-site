@@ -441,6 +441,14 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
   overflow: hidden;
   background: #19333a url("/uses/deep-blue-wide.jpg") center / cover no-repeat;
 }
+.uses-sea,
+.uses-sea-mobile {
+  --sea-fade: clamp(12px, 1.6vw, 26px);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--sea-fade), #000 calc(100% - var(--sea-fade)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--sea-fade), #000 calc(100% - var(--sea-fade)), transparent);
+  mask-composite: intersect;
+}
 .uses-sea-mobile { display: none; }
 .uses-sea-video {
   position: absolute;
