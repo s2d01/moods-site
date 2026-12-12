@@ -535,7 +535,9 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .early-purchase, .early-preview { color: var(--quiet); font-size: .8125rem; }
 .early-preview { margin-top: .3rem; }
 .early-privacy { margin-top: .35rem; font-size: .875rem; }
-.early-privacy a, .privacy-content a { color: var(--accent-label); text-underline-offset: .2em; }
+.early-privacy a { color: var(--accent-label); text-underline-offset: .2em; }
+.privacy-content a { color: var(--accent-label); font-weight: 650; text-decoration: none; }
+.privacy-content a:hover, .privacy-content a:focus-visible { color: #a9f6db; }
 .privacy-content {
   width: min(45rem, calc(100% - var(--page-gutter) - var(--page-gutter)));
   margin-inline: auto;
