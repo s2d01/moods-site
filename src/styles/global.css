@@ -457,7 +457,7 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .quote-section { align-items: center; }
 .quote-content { width: min(100%, 80rem); text-align: left; }
 .quote-section blockquote { margin: 0; color: var(--paper); font-size: clamp(1.75rem, 3.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.14; text-wrap: balance; }
-.quote-attribution { margin: var(--space-lg) 0 0; color: var(--quiet); font-size: 0.9375rem; letter-spacing: 0.04em; }
+.quote-attribution { margin: var(--space-lg) 0 0; color: var(--accent); font-size: 0.9375rem; letter-spacing: 0.04em; }
 .section-scroll {
   position: absolute;
   right: 0;
