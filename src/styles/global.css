@@ -444,8 +444,20 @@ h1, h2, h3, p, blockquote { margin-top: 0; }
 .uses-sea,
 .uses-sea-mobile {
   --sea-fade: clamp(12px, 1.6vw, 26px);
+  --sea-fade-side: clamp(20px, 2.65vw, 42px);
   mask-image:
-    linear-gradient(to right, transparent, #000 var(--sea-fade), #000 calc(100% - var(--sea-fade)), transparent),
+    linear-gradient(to right,
+      transparent,
+      rgb(0 0 0 / 12%) calc(var(--sea-fade-side) * .25),
+      rgb(0 0 0 / 50%) calc(var(--sea-fade-side) * .5),
+      rgb(0 0 0 / 88%) calc(var(--sea-fade-side) * .75),
+      #000 var(--sea-fade-side),
+      #000 calc(100% - var(--sea-fade-side)),
+      rgb(0 0 0 / 88%) calc(100% - var(--sea-fade-side) * .75),
+      rgb(0 0 0 / 50%) calc(100% - var(--sea-fade-side) * .5),
+      rgb(0 0 0 / 12%) calc(100% - var(--sea-fade-side) * .25),
+      transparent
+    ),
     linear-gradient(to bottom, transparent, #000 var(--sea-fade), #000 calc(100% - var(--sea-fade)), transparent);
   mask-composite: intersect;
 }
