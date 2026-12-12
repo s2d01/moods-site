@@ -3,9 +3,9 @@
   --paper: #e9eee9;
   --soft: #c3cdc6;
   --quiet: #a4b0a9;
-  --accent: #1a8f78;
-  --accent-label: #76c2a8;
-  --accent-rgb: 26, 143, 120;
+  --accent: #73e7c5;
+  --accent-label: var(--accent);
+  --accent-rgb: 115, 231, 197;
   --line: rgba(233, 238, 233, 0.18);
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --max: 76rem;
