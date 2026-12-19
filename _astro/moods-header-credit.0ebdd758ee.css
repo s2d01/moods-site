@@ -1,0 +1,2 @@
+.brand-mark:has(.brand-credit) { gap: clamp(7px, 1vw, 12px); }
+.brand-credit { color: #acb5b4; font-size: clamp(11px, 1vw, 13px); font-weight: 500; line-height: 1; white-space: nowrap; letter-spacing: .015em; }
