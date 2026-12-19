@@ -561,6 +561,33 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#blackhole" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I record MOODS directly into Logic Pro?
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#blackhole-pro-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I record MOODS directly into Pro Tools®?
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#trademarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trademarks
+    </span>
+  </a>
+
+</li>
+
     </ul>
   
 </nav>
@@ -703,6 +730,33 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#blackhole" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I record MOODS directly into Logic Pro?
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#blackhole-pro-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I record MOODS directly into Pro Tools®?
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#trademarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trademarks
+    </span>
+  </a>
+
+</li>
+
     </ul>
   
 </nav>
@@ -730,6 +784,24 @@
 <p class="admonition-title">Two different jobs</p>
 <p>Use a <strong>Patch</strong> to return to a combination or find its source sounds. Use <strong>Record</strong> to save what you hear on the stereo master. The 0.1.3 guide does not document export to a native DAW project.</p>
 </div>
+<h2 id="blackhole">How do I record MOODS directly into Logic Pro?<a class="headerlink" href="#blackhole" title="Permanent link">&para;</a></h2>
+<p><a href="https://existential.audio/blackhole/">BlackHole 2ch</a> is a virtual audio device for macOS. Once installed, it routes the MOODS stereo output into Logic Pro without cables or changing your Mac’s system-wide audio output.</p>
+<ol>
+<li>In <strong>MOODS → Engine</strong>, set <strong>Output</strong> to <strong>BlackHole 2ch</strong>.</li>
+<li>In <strong>Logic Pro → Settings → Audio → Devices</strong>, set <strong>Input Device</strong> to <strong>BlackHole 2ch</strong>. Keep the output on your headphones, Mac speakers, or audio interface. Do not send Logic’s output back to BlackHole.</li>
+<li>Create a <strong>stereo audio track</strong> with <strong>Input 1–2</strong> and record-enable it. Turn on input monitoring for that track if you want to hear MOODS while recording.</li>
+<li>Start playback in MOODS, check the meters in Logic, and record. Stop MOODS and play back the recorded region to check the result.</li>
+</ol>
+<p>This setup was tested with Logic Pro. It records <strong>one stereo mix</strong>, not separate L0/L1/L2 stems. MOODS runs as a standalone app, not as a DAW plug-in.</p>
+<h2 id="blackhole-pro-tools">How do I record MOODS directly into Pro Tools®?<a class="headerlink" href="#blackhole-pro-tools" title="Permanent link">&para;</a></h2>
+<ol>
+<li>In <strong>MOODS → Engine</strong>, set <strong>Output Device</strong> to <strong>BlackHole 2ch</strong>. In Pro Tools, select <strong>BlackHole 2ch</strong> under <strong>Setup → Playback Engine</strong>.</li>
+<li>Create a <strong>stereo audio track</strong> with input <strong>In 1–2</strong>, record-enable it, and <strong>mute the track</strong>. Leave input monitoring (<strong>I</strong>) off. Do not send the metronome or other tracks to BlackHole during recording.</li>
+<li>Start playback in MOODS, then record in Pro Tools and check the meters. <strong>Keep the track muted while Pro Tools is still outputting to BlackHole</strong>: otherwise the signal can feed back into the same track and distort.</li>
+<li>To listen back, stop both transports. In Pro Tools, switch to your audio interface under <strong>Setup → Playback Engine</strong>, route the track to its stereo output, and unmute it.</li>
+</ol>
+<h2 id="trademarks">Trademarks<a class="headerlink" href="#trademarks" title="Permanent link">&para;</a></h2>
+<p>Logic Pro and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Pro Tools is a registered trademark of Avid Technology, Inc. or its subsidiaries in the United States and/or other countries. MOODS is an independent product and is not affiliated with or endorsed by Apple or Avid.</p>
 
 
 
